@@ -22,6 +22,7 @@ class EventMod(locationevent.LocEventMod):
         """
         Modify Choras Cafe for an Open World.
         - Change the carpenter to check for tools rather than a flag.
+        - Remove some states from the Toma object so the item can't be missed.
         """
         pos = script.find_exact_command(
             EC.if_flag(memory.Flags.RECOVERED_RAINBOW_SHELL),
@@ -36,6 +37,27 @@ class EventMod(locationevent.LocEventMod):
                                         script.get_function_start(0xD, FID.ACTIVATE))
 
         owu.update_add_item(script, pos)
+
+        pos = script.get_function_start(0xD, FID.STARTUP)
+        pos = script.find_exact_command(
+            EC.if_flag(memory.Flags.RECOVERED_RAINBOW_SHELL), pos
+        )
+        script.delete_jump_block(pos)
+        pos = script.find_exact_command(
+            EC.if_flag(memory.Flags.READ_GIANTS_CLAW_JOURNAL), pos
+        )
+        script.delete_jump_block(pos)
+
+        pos = script.get_function_start(0xD, FID.ACTIVATE)
+        pos = script.find_exact_command(
+            EC.if_flag(memory.Flags.OBTAINED_TOMA_ITEM), pos
+        )
+        script.delete_jump_block(pos)
+        pos = script.find_exact_command(
+            EC.if_flag(memory.Flags.READ_GIANTS_CLAW_JOURNAL), pos
+        )
+        script.delete_jump_block(pos)
+
         cls.modify_tools_turnin(script)
 
     @classmethod
