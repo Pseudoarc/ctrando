@@ -1325,6 +1325,7 @@ def base_patch_ct_rom(ct_rom: ctrom.CTRom):
     patch_max_tech_count(ct_rom)
     expand_eventcommands(ct_rom)
     patch_level_up(ct_rom)
+    patch_permanent_statuses(ct_rom)
 
     chestmod.move_treasure_strings(ct_rom)
     chestmod.add_new_modes(ct_rom)
@@ -2309,6 +2310,88 @@ def apply_ow_warp_patch(
     asmpatcher.apply_jmp_patch(
         rt, hook_addr, ct_rom, return_addr
     )
+
+
+def patch_permanent_statuses(
+        vanilla_ct_rom: ctrom.CTRom
+):
+    """Write permanent statuses to in-battle bytes before writeback"""
+
+    #                      --------sub start--------
+    # C1B442  7B             TDC
+    # C1B443  AA             TAX
+    # C1B444  86 00          STX $00
+    # Outer Loop - Get Char ID and skip dead PCs
+    # C1B446  BD ED 1E       LDA $1EED,X
+    # C1B449  C9 FF          CMP #$FF
+    # C1B44B  F0 31          BEQ $C1B47E
+    # C1B44D  AA             TAX
+    # C1B44E  86 2A          STX $2A
+    # C1B450  A2 50 00       LDX #$0050
+    # C1B453  86 28          STX $28
+    # C1B455  20 0B C9       JSR $C90B
+    # C1B458  A6 2C          LDX $2C
+    # C1B45A  86 02          STX $02
+    # --- Get $2600, X offset in $02
+    # C1B45C  C2 20          REP #$20
+    # C1B45E  A5 00          LDA $00
+    # C1B460  EB             XBA
+    # C1B461  4A             LSR
+    # C1B462  85 04          STA $04
+    # --- Get $5E2D, X offset in $04
+    # --- Hook
+    # C1B464  7B             TDC
+    # C1B465  E2 20          SEP #$20
+    # C1B467  A8             TAY
+    # --- End Hook, exactly 4 bytes for a JML (return here)
+    # C1B468  A6 04          LDX $04
+    # C1B46A  BD 2D 5E       LDA $5E2D,X
+    # C1B46D  E8             INX
+    # C1B46E  86 04          STX $04
+    # C1B470  A6 02          LDX $02
+    # C1B472  9D 00 26       STA $2600,X
+    # C1B475  E8             INX
+    # C1B476  86 02          STX $02
+    # C1B478  C8             INY
+    # C1B479  C0 50 00       CPY #$0050
+    # C1B47C  90 EA          BCC $C1B468
+    # C1B47E  E6 00          INC $00
+    # C1B480  A6 00          LDX $00
+    # C1B482  E0 03 00       CPX #$0003
+    # C1B485  90 BF          BCC $C1B446
+    # C1B487  60             RTS
+    #                      ----------------
+
+    AM = inst.AddressingMode
+
+    hook_addr = byteops.to_file_ptr(0xC1B464)
+    return_rom_addr = 0xC1B468
+    return_addr = byteops.to_file_ptr(return_rom_addr)
+
+    offsets = [
+        0x22,  # Type 05 Buffs (GreenDream)
+        0x23,  # Type 06 Buffs (Status Prot)
+        0x24,  # Master's Crown
+        0x25,  # Type 08 Buffs (Haste, Evade)
+        0x26,  # Type 09 Buffs (Specs, Shades, Barrier, Shield, MP, Berserk0
+    ]
+    rt: assemble.ASMList = [
+        inst.TDC(),
+        inst.SEP(0x20),
+        inst.TAY(),
+    ]
+    for offset in offsets:
+        rt.extend(
+            [
+                inst.LDX(0x02, AM.DIR),
+                inst.LDA(0x2600+offset, AM.ABS_X),
+                inst.LDX(0x04, AM.DIR),
+                inst.STA(0x5E2D+offset, AM.ABS_X)
+            ]
+        )
+
+    rt.append(inst.JMP(return_rom_addr, AM.LNG))
+    asmpatcher.apply_jmp_patch(rt, hook_addr, vanilla_ct_rom, return_addr)
 
 
 def move_scripts_to_slow_rom(
