@@ -1164,6 +1164,10 @@ class EventCommand:
         return EventCommand.special_dialog(0xC0 | char_id)
 
     @staticmethod
+    def rename_epoch() -> EventCommand:
+        return EventCommand.special_dialog(0xC7)
+
+    @staticmethod
     def replace_characters() -> EventCommand:
         return EventCommand.special_dialog(0x00)
 
