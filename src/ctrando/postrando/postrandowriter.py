@@ -276,6 +276,21 @@ def write_ending_selection(
     if pos is not None:
         script.insert_commands(new_commands.get_bytearray(), pos)
 
+    script = script_man[ctenums.LocID.KEEPERS_DOME]
+    start = script.get_object_start(0xF)
+    end = None
+
+    pos = script.find_exact_command_opt(
+        EC.change_location(
+            ctenums.LocID.ENDING_SELECTOR_052, 0, 0, 0,
+            1, True
+        ), start, end
+    )
+
+    if pos is not None:
+        script.insert_commands(new_commands.get_bytearray(), pos)
+
+
 
 def write_post_rando_options(
         post_rando_options: postrandooptions.PostRandoOptions,
