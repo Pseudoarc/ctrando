@@ -456,12 +456,13 @@ def set_balanced_prices(
         item_man.item_dict[item_id].price = price
 
 
-def set_max_prices(
-        item_man: itemdata.ItemDB
-):
+def set_fixed_price(item_man: itemdata.ItemDB,
+                    price: int):
+
+    price = sorted([0, price, 65000])[1]
     for item_id in ctenums.ItemID:
         if item_id in item_man.item_dict:
-            item_man.item_dict[item_id].price = 65000
+            item_man.item_dict[item_id].price = price
 
 
 def update_unsellable_prices(
@@ -694,7 +695,9 @@ def apply_shop_settings(
     if shop_options.item_base_prices == shopoptions.ItemBasePrice.BALANCED:
         set_balanced_prices(item_man)
     elif shop_options.item_base_prices == shopoptions.ItemBasePrice.MAX:
-        set_max_prices(item_man)
+        set_fixed_price(item_man, 65000)
+    elif shop_options.item_base_prices == shopoptions.ItemBasePrice.MIN:
+        set_fixed_price(item_man, 1)
 
     update_unsellable(item_man, shop_options)
     randomize_item_prices(item_man, shop_options, rng)

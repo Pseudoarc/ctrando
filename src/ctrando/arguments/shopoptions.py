@@ -26,6 +26,7 @@ class ItemBasePrice(enum.StrEnum):
     VANILLA = "vanilla"
     BALANCED = "balanced"
     MAX = "max"
+    MIN = "min"
 
 
 class ItemSalePrice(enum.StrEnum):
