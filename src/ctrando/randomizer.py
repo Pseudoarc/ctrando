@@ -934,7 +934,7 @@ def main():
 
     # import time
     # x = time.time()
-    out_rom = get_ctrom_from_config(ct_rom, settings, config, make_tf_friendly=True)
+    out_rom = get_ctrom_from_config(ct_rom, settings, config, make_tf_friendly=False)
     # y = time.time()
     # print(y-x)
 
