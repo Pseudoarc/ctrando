@@ -441,7 +441,7 @@ _default_schemes: dict[BossID, BossScheme] = {
     BossID.GAUNTLET_GUARDIAN: BossScheme(
         BossPart(_EID.LAVOS_GUARDIAN, 3),
         BossPart(_EID.LAVOS_GUARDIAN_LEFT, 7, (-0x3A, -0x08)),
-        BossPart(_EID.LAVOS_GUARDIAN_RIGHT, 8, (0x40, -0x08))
+        BossPart(_EID.LAVOS_GUARDIAN_RIGHT, 9, (0x40, -0x08))
     ),
     BossID.GAUNTLET_HECKRAN: BossScheme(BossPart(_EID.LAVOS_HECKRAN, 3),),
     BossID.GAUNTLET_MASA_MUNE: BossScheme(BossPart(_EID.LAVOS_MASA_MUNE, 3)),
