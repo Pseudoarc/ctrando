@@ -667,3 +667,41 @@ plando_recruit_crono_trial = "..."
 plando_recruit_death_peak = "..."
 plando_recruit_north_cape = "..."
 plando_recruit_yakra_box = "..."
+
+### In Treasure Options
+num_fragments_in_pool = 12
+
+### Fragment Options
+use_fragment_shops = true
+
+# Keeper's Shop
+fragment_epoch_cost = 2
+fragment_flight_cost = 2
+fragment_dark_ages_timegauge_cost = 1
+fragment_algetty_portal_cost = 2
+fragment_apocalypse_timegauge_cost = 5
+fragment_just_win_cost = 10
+
+# Schala Shop
+fragment_haste_cost = 3
+fragment_masters_crown_cost = 3
+fragment_greendream_cost = 1
+fragment_status_cost = 2
+fragment_shield_cost = 1
+fragment_barrier_cost = 1
+
+# Poyozo Shop
+fragment_power_boost_cost = 1
+fragment_power_boost_amount = 5
+fragment_magic_boost_cost = 1
+fragment_magic_boost_amount = 5
+fragment_hit_boost_cost = 1
+fragment_hit_boost_amount = 5
+fragment_stamina_boost_cost = 1
+fragment_stamina_boost_amount = 5
+fragment_mdef_boost_cost = 2
+fragment_mdef_boost_amount = 1
+fragment_hp_boost_cost = 20
+fragment_hp_boost_amount = 1
+fragment_mp_boost_cost = 5
+fragment_mp_boost_amount = 1

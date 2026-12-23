@@ -31,6 +31,7 @@ from ctrando.arguments import (
     gearrandooptions,
     characteroptions,
     plandooptions,
+    fragmentoptions
 )
 
 
@@ -222,6 +223,7 @@ class Settings:
             boss_scaling_options: enemyoptions.BossScalingOptions = enemyoptions.BossScalingOptions(),
             plando_options: plandooptions.PlandoOptions = plandooptions.PlandoOptions(),
             equipable_options: gearrandooptions.EquipRandoOptions = gearrandooptions.GearRandoOptions(),
+            fragment_options: fragmentoptions.FragmentOptions = fragmentoptions.FragmentOptions(),
     ):
         self.general_options = general_options
         self.battle_rewards = battle_rewards
@@ -241,6 +243,7 @@ class Settings:
         self.boss_scaling_options = boss_scaling_options
         self.plando_options = plando_options
         self.equipable_options = equipable_options
+        self.fragment_options = fragment_options
 
     @classmethod
     def get_argument_spec(cls) -> argumenttypes.ArgSpec:
@@ -263,6 +266,7 @@ class Settings:
             "boss_scaling_options": enemyoptions.BossScalingOptions.get_argument_spec(),
             "plando_options": plandooptions.PlandoOptions.get_argument_spec(),
             "equipable_options": gearrandooptions.EquipRandoOptions.get_argument_spec(),
+            "fragment_options": fragmentoptions.FragmentOptions.get_argument_spec(),
         }
 
     @classmethod
@@ -285,7 +289,8 @@ class Settings:
             character_options=characteroptions.CharacterOptions.extract_from_namespace(namespace),
             boss_scaling_options=enemyoptions.BossScalingOptions.extract_from_namespace(namespace),
             plando_options=plandooptions.PlandoOptions.extract_from_namespace(namespace),
-            equipable_options=gearrandooptions.EquipRandoOptions.extract_from_namespace(namespace)
+            equipable_options=gearrandooptions.EquipRandoOptions.extract_from_namespace(namespace),
+            fragment_options=fragmentoptions.FragmentOptions.extract_from_namespace(namespace),
         )
 
 
@@ -322,5 +327,6 @@ def get_parser() -> argparse.ArgumentParser:
     enemyoptions.BossScalingOptions.add_group_to_parser(parser)
     plandooptions.PlandoOptions.add_group_to_argparse(parser)
     gearrandooptions.EquipRandoOptions.add_group_to_parser(parser)
+    fragmentoptions.FragmentOptions.add_group_to_parser(parser)
 
     return parser
