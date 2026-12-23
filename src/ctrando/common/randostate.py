@@ -116,7 +116,11 @@ class ConfigState:
             ctenums.ItemID.JETSOFTIME: (" JetsOfTime",
                                         " Use at Blackbird 12000BC"),
             ctenums.ItemID.SCALING_LEVEL: (" ScalingLvl", "Current level of enemies"),
+            ctenums.ItemID.BUCKETFRAG: (" Fragment", "Turn in at Keepers/Schala/Poyozo")
         }
+
+        fragment = item_db[ctenums.ItemID.BUCKETFRAG]
+        fragment.secondary_stats.price = 65000
 
         for item_id, (name_str, desc_str) in data_dict.items():
             item_db[item_id].set_name_from_str(name_str)
@@ -317,62 +321,6 @@ class RandoState:
         self.starting_rewards = []
         self.objectives = [None for _ in range(8)]
 
-    # def update_ct_rom(self, settings: Settings = Settings() ):
-    #     """Apply all changes made to scripts, etc to the ct_rom"""
-    #     start = chesttext.write_desc_strings(self.ct_rom, self.item_db)
-    #     chesttext.update_desc_str_start(self.ct_rom, start)
-    #     chesttext.ugly_hack_chest_str(self.ct_rom)
-    #     self.item_db.write_to_ctrom(self.ct_rom)
-    #
-    #     locationtypes.write_exit_dict_to_ctrom(self.ct_rom, self.loc_exit_dict)
-    #
-    #     for loc_id, loc_data in self.loc_data_dict.items():
-    #         loc_data.write_to_ctrom(self.ct_rom, loc_id)
-    #
-    #     for tid, treasure in self.treasure_data_dict.items():
-    #         assigned_treasure = treasure.reward
-    #         if assigned_treasure == ctenums.ItemID.NONE:
-    #             assigned_treasure = ctenums.ItemID.MOP
-    #
-    #         # TODO: Do progressive items more gracefully...
-    #         if assigned_treasure == ctenums.ItemID.PENDANT_CHARGE:
-    #             assigned_treasure = ctenums.ItemID.PENDANT
-    #         if assigned_treasure == ctenums.ItemID.MASAMUNE_2:
-    #             assigned_treasure = ctenums.ItemID.MASAMUNE_1
-    #         if assigned_treasure == ctenums.ItemID.PRISMSHARD:
-    #             assigned_treasure = ctenums.ItemID.RAINBOW_SHELL
-    #         if assigned_treasure == ctenums.ItemID.CLONE:
-    #             assigned_treasure = ctenums.ItemID.C_TRIGGER
-    #
-    #         treasure.reward = assigned_treasure
-    #
-    #         if isinstance(treasure.reward, ttypes.Gold) and isinstance(treasure, ttypes.ScriptTreasure):
-    #             # print(tid, treasure.reward)
-    #             treasure.write_to_ct_rom(self.ct_rom, self.script_manager)
-    #         else:
-    #             treasure.write_to_ct_rom(self.ct_rom, self.script_manager)
-    #
-    #     write_initial_rewards(self.starting_rewards, self.script_manager)
-    #
-    #     recruitwriter.write_recruits_to_ct_rom(
-    #         self.recruit_dict, self.script_manager, settings
-    #     )
-    #     bossrando.write_bosses_to_ct_rom(self.boss_assignment_dict, self.script_manager)
-    #
-    #     self.script_manager.write_all_scripts_to_ctrom()
-    #     self.overworld_manager.write_all_overworlds_to_ctrom()
-    #     self.pcstat_manager.write_to_ct_rom(self.ct_rom)
-    #     self.pctech_manager.write_to_ctrom(self.ct_rom, 5.0)
-    #
-    #     for enemy_id, enemy_stats in self.enemy_data_dict.items():
-    #         enemy_stats.write_to_ctrom(self.ct_rom, enemy_id)
-    #
-    #     for enemy_id, enemy_sprite in self.enemy_sprite_dict.items():
-    #         enemy_sprite.write_to_ctrom(self.ct_rom, enemy_id)
-    #
-    #     self.enemy_ai_manager.write_to_ct_rom(self.ct_rom)
-    #     self.shop_manager.write_to_ctrom(self.ct_rom)
-    #
 
 def get_reward_event_code(
         reward: logictypes.RewardType,
