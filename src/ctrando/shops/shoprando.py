@@ -169,8 +169,8 @@ _item_dist_dict: dict[ItemTier, ItemDist] = {
         (1, IID.SAFE_HELM),
     ),
     ItemTier.KEY_NONPROGRESSION: distribution.Distribution[IID](
-        (1, [IID.PETAL, IID.FANG, IID.HORN, IID.FEATHER,
-             IID.PETALS_2, IID.FANGS_2, IID.HORNS_2, IID.FEATHERS_2,])
+        (20, [IID.PETAL, IID.FANG, IID.HORN, IID.FEATHER,]),
+        (1, IID.BUCKETFRAG)
     ),
     ItemTier.KEY_PROGRESSION: distribution.Distribution[IID](
         (1, [IID.C_TRIGGER, IID.CLONE, IID.PENDANT, IID.PENDANT_CHARGE,
@@ -225,6 +225,7 @@ _tier_dist: distribution.Distribution[ItemTier] = distribution.Distribution(
     (2, ItemTier.ACCESSORY_A),
     (1, ItemTier.ACCESSORY_S),
     (1, ItemTier.ACCESSORY_ROCK),
+    (1, ItemTier.KEY_NONPROGRESSION),
     (1, ItemTier.KEY_PROGRESSION)
 )
 
