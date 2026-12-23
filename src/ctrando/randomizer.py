@@ -39,7 +39,7 @@ from ctrando.entranceshuffler import (
 
 from ctrando.items import gearrando, equiprando
 from ctrando.locations.scriptmanager import ScriptManager
-from ctrando.objectives import objectivewriter, objectivelogic
+from ctrando.objectives import objectivewriter, objectivelogic, fragments
 from ctrando.postrando import postrandowriter
 from ctrando.recruits import recruitwriter
 from ctrando.strings import ctstrings
@@ -703,6 +703,11 @@ def get_ctrom_from_config(
     if settings.treasure_options.split_linked_chests:
         treasureassign.split_charged_chests(post_config.script_manager,
                                             post_config.treasure_data_dict)
+
+    if settings.fragment_options.use_fragment_shops:
+        fragments.add_all_fragment_shops(post_config.script_manager,
+                                         settings.fragment_options,
+                                         settings.character_options.mdef_levelup_cap)
 
     if make_tf_friendly:
         clean_scripts_for_tf(post_config.script_manager)
