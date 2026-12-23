@@ -180,7 +180,7 @@ class TreasureOptions:
     )
     _default_guaranteed_loot: typing.ClassVar[tuple[TID,...]] = tuple()
     _default_guaranteed_loot_exact: typing.ClassVar[tuple[TID, ...]] = tuple()
-
+    _default_num_fragments_in_pool: typing.ClassVar[int] = 0
     def __init__(
             self,
             loot_assignment_scheme: TreasureScheme = _default_treasure_scheme,
@@ -209,6 +209,7 @@ class TreasureOptions:
             guaranteed_loot = _default_guaranteed_loot,
             guaranteed_loot_exact = _default_guaranteed_loot_exact,
             split_linked_chests: bool = False,
+            num_fragments_in_pool: int = _default_num_fragments_in_pool,
             **kwargs
     ):
         self.loot_pool = loot_pool
@@ -239,6 +240,8 @@ class TreasureOptions:
         self.guaranteed_loot = guaranteed_loot
         self.guaranteed_loot_exact = guaranteed_loot_exact
         self.split_linked_chests = split_linked_chests
+
+        self.num_fragments_in_pool = num_fragments_in_pool
 
         if not (johnny_low_threshold <= johnny_mid_threshold <= johnny_high_threshold):
             raise ValueError("Johnny thresholds must be in order.")
@@ -404,6 +407,10 @@ class TreasureOptions:
             ),
             "split_linked_chests": argumenttypes.FlagArg(
                 "Remove dependency between versions of charged chests and the other NR chests",
+            ),
+            "num_fragments_in_pool": argumenttypes.DiscreteNumericalArg(
+                0, 30, 1, 0,
+                "Number of fragments to include in the treasure pool", int
             )
         }
 
@@ -467,7 +474,8 @@ class TreasureOptions:
                       "johnny_high_threshold", "johnny_high_item", "johnny_high_quantity",
                       "use_tech_level_treasures", "extra_tech_levels_per_char",
                       "tech_level_forced_spots",
-                      "guaranteed_loot", "guaranteed_loot_exact", "split_linked_chests")
+                      "guaranteed_loot", "guaranteed_loot_exact", "split_linked_chests",
+                      "num_fragments_in_pool")
         for attr_name in attr_names:
             arg = spec[attr_name]
             arg_name = argumenttypes.attr_name_to_arg_name(attr_name)

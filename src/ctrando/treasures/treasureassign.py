@@ -465,6 +465,12 @@ def default_assignment(
 
     item_pool: list[ttypes.RewardType] = []
 
+    num_items_needed = len(ctenums.TreasureID)
+    if (num_fragments := treasure_options.num_fragments_in_pool) > 0:
+        num_fragments = min(num_fragments, num_items_needed)
+        num_items_needed -= num_fragments
+        item_pool.extend([ctenums.ItemID.BUCKETFRAG] * num_fragments)
+
     for weight, pool_type in spec_dict.items():
         num_items = math.ceil(len(ctenums.TreasureID) * weight)
         if pool_type == treasureoptions.TreasurePool.VANILLA:
