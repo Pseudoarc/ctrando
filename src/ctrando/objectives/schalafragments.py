@@ -89,6 +89,9 @@ _buff_data_dict: dict[CharBuffRewards, _BuffData] = {
     CharBuffRewards.BARRIER: _BuffData(0x26, 0x40),
 }
 
+
+_T = typing.TypeVar("_T")
+
 def insert_shop_activation_function(
         script: LocationEvent,
         obj_id: int,
