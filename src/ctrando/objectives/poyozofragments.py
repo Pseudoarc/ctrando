@@ -132,7 +132,8 @@ def make_hp_mp_boost_ef(
             EF()
             .add(EC.set_byte(status_addr)),
             EF()
-            .add(EC.add(temp_addr, boost_amt))
+            .add(EC.assign_val_to_mem(boost_amt, 0x7F0200, 2))
+            .add(EC.add_mem(0x7F0200, temp_addr, 2))
             .add_if(
                 EC.if_mem_op_value(temp_addr, OP.GREATER_OR_EQUAL, stat_max, 2),
                 EF().add(EC.assign_val_to_mem(stat_max, temp_addr, 2))
@@ -313,32 +314,6 @@ def add_all_poyozo_shops(
         boost_mag_dict: dict[CharStatRewards, int],
         mdef_level_cap: int
 ):
-
-    boost_mag_dict.update(
-        {
-            CharStatRewards.POWER_BOOST: 5,
-            CharStatRewards.MAGIC_BOOST: 3,
-            CharStatRewards.HIT_BOOST: 5,
-            CharStatRewards.STAMINA_BOOST: 5,
-            CharStatRewards.MDEF_BOOST: 3,
-            CharStatRewards.HP_BOOST: 50,
-            CharStatRewards.MP_BOOST: 10,
-            CharStatRewards.SPEED_BOOST: 1,
-        }
-    )
-
-    boost_cost_dict.update(
-         {
-             CharStatRewards.POWER_BOOST: 1,
-             CharStatRewards.MAGIC_BOOST: 1,
-             CharStatRewards.HIT_BOOST: 1,
-             CharStatRewards.STAMINA_BOOST: 1,
-             CharStatRewards.MDEF_BOOST: 2,
-             CharStatRewards.HP_BOOST: 2,
-             CharStatRewards.MP_BOOST: 2,
-             CharStatRewards.SPEED_BOOST: 1,
-         }
-     )
 
     boost_max_dict: dict[CharStatRewards, int] ={
         CharStatRewards.POWER_BOOST: 99,

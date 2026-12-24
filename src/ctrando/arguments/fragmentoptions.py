@@ -94,7 +94,7 @@ class FragmentOptions:
 
             help_name = reward.name.lower().capitalize().replace("_", " ")
             spec[attr_name] = argumenttypes.DiscreteNumericalArg(
-                0, 10, 1, default_value,
+                0, 20, 1, default_value,
                 f"Cost of {help_name} at Keeper's Dome fragment shop", int
             )
 
@@ -104,7 +104,7 @@ class FragmentOptions:
 
             help_name = reward.name.lower().capitalize().replace("_", " ")
             spec[attr_name] = argumenttypes.DiscreteNumericalArg(
-                0, 10, 1, default_value,
+                0, 20, 1, default_value,
                 f"Cost of {help_name} at Schala's fragment shop", int
             )
 
@@ -115,7 +115,7 @@ class FragmentOptions:
 
             help_name = reward.name.lower().capitalize().replace("_", " ")
             spec[attr_name] = argumenttypes.DiscreteNumericalArg(
-                0, 10, 1, default_value,
+                0, 20, 1, default_value,
                 f"Cost of {help_name} at a poyozo doll fragment shop", int
             )
 
